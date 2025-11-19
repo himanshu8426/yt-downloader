@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>YT Downloader</h1>
+            <p>Download YouTube videos in MP4 or MP3 format instantly.</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="Paste YouTube URL here..." autocomplete="off">
+                </div>
+
+                <div class="options">
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="mp4" checked>
+                        <span class="radio-custom">Video (MP4)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="mp3">
+                        <span class="radio-custom">Audio (MP3)</span>
+                    </label>
+                </div>
+
+                <button id="downloadBtn">
+                    <span class="btn-text">Download</span>
+                    <div class="loader"></div>
+                </button>
+
+                <div id="statusMessage"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by yt-dlp & Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
